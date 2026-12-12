@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Job Mai – Jobs in Thailand</title>
+  <style>
+    :root {
+      --primary: #0b5ed7;
+      --success: #157347;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1c2128;
+      --muted: #5c6773;
+      --border: #d8dee6;
+      --warn: #9a6700;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    header {
+      background: white;
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0 0;
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: white;
+      font-size: 13px;
+      cursor: pointer;
+      min-width: 52px;
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .big-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      color: white;
+      cursor: pointer;
+      background: var(--primary);
+    }
+
+    .btn-employer { background: var(--success); }
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-muted {
+      background: #e9ecef;
+      color: var(--text);
+    }
+    .btn-sm { padding: 12px; font-size: 16px; margin: 8px 0 0; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0;
+      box-shadow: 0 1px 4px rgba(16, 24, 40, 0.06);
+      border: 1px solid #eef1f4;
+    }
+
+    .card h2 { font-size: 18px; margin-bottom: 8px; }
+
+    .job-card { border-left: 4px solid var(--primary); }
+
+    .badge {
+      display: inline-block;
+      background: #e7f1ff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 4px 4px 4px 0;
+    }
+
+    .skill-badge { background: #d1e7dd; color: #0f5132; }
+    .training-badge { background: #fff3cd; color: #664d03; }
+    .verify-badge { background: #cff4fc; color: #055160; }
+    .tier-badge { background: #f1f3f5; color: #343a40; }
+
+    .salary {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--success);
+      margin: 6px 0 10px;
+    }
+
+    .meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 4px 0;
+    }
+
+    .meta strong { color: var(--text); font-weight: 600; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      border-top: 1px solid var(--border);
+      padding: 6px 0 8px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      padding: 8px 4px;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 20px 0 8px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 88px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tiers {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tier {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      background: white;
+      text-align: left;
+    }
+
+    .tier.selected {
+      border-color: var(--primary);
+      background: #f4f8ff;
+    }
+
+    .tier h3 {
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .tier .price { color: var(--primary); font-weight: 700; }
+    .tier ul {
+      margin: 8px 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .steps {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0 16px;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 8px;
+      background: #eef1f4;
+    }
+
+    .step.done { background: #d1e7dd; color: #0f5132; font-weight: 600; }
+    .step.current { background: #cfe2ff; color: #084298; font-weight: 600; }
+
+    video, iframe {
+      width: 100%;
+      border-radius: 10px;
+      background: #000;
+      margin: 8px 0 12px;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .quiz-option.correct { border-color: var(--success); background: #d1e7dd; }
+    .quiz-option.wrong { border-color: #dc3545; background: #f8d7da; }
+
+    .notice {
+      font-size: 14px;
+      background: #fff8e1;
+      color: #664d03;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .success-box {
+      background: #d1e7dd;
+      color: #0f5132;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 15px;
+    }
+
+    .hidden { display: none; }
+
+    .role-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .with-voice {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .with-voice input,
+    .with-voice textarea {
+      flex: 1;
+      margin-bottom: 12px;
+    }
+
+    .voice-btn {
+      flex-shrink: 0;
+      margin-top: 6px;
+      padding: 12px 10px;
+      min-width: 76px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .voice-btn.listening {
+      background: #cfe2ff;
+      border-color: #084298;
+      color: #084298;
+    }
+
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f4f8ff;
+      border: 1px solid #cfe2ff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      font-size: 13px;
+      color: #084298;
+    }
+
+    .match {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .ready { color: var(--success); }
+
+    .bar {
+      height: 8px;
+      background: #e9ecef;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .path-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef1f4;
+      font-size: 15px;
+    }
+
+    .path-item:last-child { border-bottom: 0; }
+
+    .path-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e9ecef;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .path-item.done .path-num { background: #d1e7dd; color: #0f5132; }
+    .path-item.next .path-num { background: #cfe2ff; color: #084298; }
+
+    .rec-card { border-left: 4px solid var(--success); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Job Mai</div>
+    <div class="tagline" id="tagline">Verified jobs. Direct hiring. Skills you can prove.</div>
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+      <button class="lang-btn" onclick="setLang('th', this)">ไทย</button>
+      <button class="lang-btn" onclick="setLang('vi', this)">VI</button>
+      <button class="lang-btn" onclick="setLang('km', this)">ខ្មែរ</button>
+      <button class="lang-btn" onclick="setLang('lo', this)">ລາວ</button>
+      <button class="lang-btn" onclick="setLang('zh', this)">中文</button>
+      <button class="lang-btn" onclick="setLang('my', this)">မြန်မာ</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="home-view">
+      <a href="#" class="big-btn" data-i18n="wantJob" onclick="showWorker(); return false;">I am looking for work</a>
+      <a href="#" class="big-btn btn-employer" data-i18n="wantHire" onclick="showEmployer(); return false;">I want to hire</a>
+    </div>
+
+    <div id="worker-view" class="hidden">
+      <div class="section-title">Your path to a job</div>
+      <div class="card">
+        <p class="voice-bar"><span data-i18n="voiceHint">Tap Speak, then talk. Your words become text.</span></p>
+        <label data-i18n="voiceGoal">Say the work you want</label>
+        <div class="with-voice">
+          <textarea id="goal-text" placeholder="Example: I want factory packing work in Samut Sakhon." oninput="onProfileChange()"></textarea>
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('goal-text')">Speak</button>
+        </div>
+        <button class="big-btn btn-sm" onclick="onProfileChange()">Update recommendations</button>
+      </div>
+      <div id="learn-path"></div>
+      <div class="section-title" data-i18n="jobsNear">Jobs near you</div>
+      <div id="job-list"></div>
+      <div class="card">
+        <label data-i18n="voiceApply">Tell the employer about yourself</label>
+        <div class="with-voice">
+          <textarea id="apply-note" placeholder="Say your name, the work you have done, and when you can start." oninput="onProfileChange()"></textarea>
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('apply-note')">Speak</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="skills-view" class="hidden">
+      <div class="section-title">Learn the skills to get hired</div>
+      <p class="role-hint">We match trainings to your profile, your voice goal, and jobs on Job Mai. Finish the path, then apply.</p>
+      <div id="skills-path"></div>
+      <div class="section-title">All trainings</div>
+      <div id="training-list"></div>
+
+      <div id="training-detail" class="hidden"></div>
+    </div>
+
+    <div id="employer-view" class="hidden">
+      <div class="section-title">Hiring plan</div>
+      <div class="tiers">
+        <button type="button" class="tier selected" data-tier="starter" onclick="selectTier(this)">
+          <h3>Starter <span class="price">Free</span></h3>
+          <ul>
+            <li>1 active job listing</li>
+            <li>Basic applicant list</li>
+          </ul>
+        </button>
+        <button type="button" class="tier" data-tier="business" onclick="selectTier(this)">
+          <h3>Business <span class="price">฿500 / month</span></h3>
+          <ul>
+            <li>Up to 10 listings</li>
+            <li>Featured placement</li>
+            <li>3 training videos</li>
+          </ul>
+        </button>
+        <button type="button" class="tier" data-tier="partner" onclick="selectTier(this)">
+          <h3>Partner <span class="price">฿1,500 / month</span></h3>
+          <ul>
+            <li>Unlimited listings</li>
+            <li>Unlimited training videos and badges</li>
+            <li>Verified employer mark</li>
+          </ul>
+        </button>
+      </div>
+      <p id="tier-note" class="meta">Selected: Starter (free). You can post one job.</p>
+      <button class="big-btn btn-employer btn-sm" onclick="confirmPlan()">Continue with this plan</button>
+
+      <div class="section-title">Post a job</div>
+      <div class="card">
+        <p class="voice-bar"><span data-i18n="voiceHint">Tap Speak, then talk. Your words become text.</span></p>
+        <label>Job title</label>
+        <div class="with-voice">
+          <input type="text" id="job-title" placeholder="e.g. Packing worker">
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('job-title')">Speak</button>
+        </div>
+        <label>Salary (THB / month)</label>
+        <div class="with-voice">
+          <input type="text" id="job-salary" placeholder="12000 - 15000">
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('job-salary')">Speak</button>
+        </div>
+        <label>Location</label>
+        <div class="with-voice">
+          <input type="text" id="job-location" placeholder="Province or district">
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('job-location')">Speak</button>
+        </div>
+        <label>Will you train new hires?</label>
+        <select id="job-train">
+          <option>Yes — we provide training</option>
+          <option>No</option>
+        </select>
+        <button class="big-btn btn-employer btn-sm" onclick="postJob()">Publish job</button>
+        <div id="job-posted" class="hidden success-box"></div>
+      </div>
+
+      <div class="section-title">Post skills training</div>
+      <div class="card">
+        <p class="role-hint">Business: 3 trainings. Partner: unlimited. Workers who pass the check earn a badge.</p>
+        <label>Training title</label>
+        <div class="with-voice">
+          <input type="text" id="train-title" placeholder="e.g. Safe packing on the line">
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('train-title')">Speak</button>
+        </div>
+        <label>Badge name</label>
+        <div class="with-voice">
+          <input type="text" id="train-badge" placeholder="e.g. Packing safety">
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('train-badge')">Speak</button>
+        </div>
+        <label>Video URL (YouTube or MP4)</label>
+        <input type="url" id="train-video" placeholder="https://">
+        <label>Detailed explanation</label>
+        <div class="with-voice">
+          <textarea id="train-detail" placeholder="Describe the job, safety rules, tools, and what good work looks like."></textarea>
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('train-detail')">Speak</button>
+        </div>
+        <label>Check question (workers must answer this)</label>
+        <div class="with-voice">
+          <input type="text" id="train-q" placeholder="What must you wear on the packing line?">
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('train-q')">Speak</button>
+        </div>
+        <label>Correct answer</label>
+        <div class="with-voice">
+          <input type="text" id="train-a" placeholder="Safety shoes and hairnet">
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('train-a')">Speak</button>
+        </div>
+        <button class="big-btn btn-employer btn-sm" onclick="postTraining()">Publish training</button>
+        <div id="train-posted" class="hidden success-box"></div>
+      </div>
+    </div>
+
+    <div id="account-view" class="hidden">
+      <div class="section-title">Account verification</div>
+      <div class="card">
+        <p class="role-hint">Three short steps. You can apply after phone check; ID is needed before a company can hire you.</p>
+        <div class="steps">
+          <div class="step current" id="step-1">1. Phone</div>
+          <div class="step" id="step-2">2. ID</div>
+          <div class="step" id="step-3">3. Confirm</div>
+        </div>
+        <div id="verify-status" class="notice">Status: Not verified</div>
+
+        <div id="verify-phone">
+          <label>Mobile number</label>
+          <input type="tel" id="phone" placeholder="08x-xxx-xxxx">
+          <button class="big-btn btn-sm" onclick="sendCode()">Send code</button>
+          <div id="code-block" class="hidden">
+            <label>4-digit code</label>
+            <input type="text" id="sms-code" maxlength="4" placeholder="1234">
+            <p class="meta">Demo: enter any 4 digits.</p>
+            <button class="big-btn btn-sm" onclick="checkCode()">Verify phone</button>
+          </div>
+        </div>
+
+        <div id="verify-id" class="hidden">
+          <label>Document type</label>
+          <select id="id-type">
+            <option>Thai ID card</option>
+            <option>Passport</option>
+            <option>Work permit</option>
+          </select>
+          <label>Photo of document</label>
+          <input type="file" id="id-file" accept="image/*">
+          <p class="meta">Take a clear photo. Do not cover the photo or number.</p>
+          <button class="big-btn btn-sm" onclick="submitId()">Submit document</button>
+        </div>
+
+        <div id="verify-confirm" class="hidden">
+          <label>Full name (as on document)</label>
+          <div class="with-voice">
+            <input type="text" id="full-name" placeholder="Given name and family name">
+            <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('full-name')">Speak</button>
+          </div>
+          <label>I confirm this information is mine</label>
+          <select id="confirm-own">
+            <option value="no">Not yet</option>
+            <option value="yes">Yes, this is my information</option>
+          </select>
+          <button class="big-btn btn-sm" onclick="finishVerify()">Finish verification</button>
+        </div>
+      </div>
+
+      <div class="section-title">Profile match</div>
+      <div id="profile-match"></div>
+
+      <div class="section-title">Your badges</div>
+      <div class="card" id="my-badges">
+        <p class="meta">Complete a training in Skills to earn a badge.</p>
+      </div>
+
+      <div class="section-title">Your CV</div>
+      <div class="card">
+        <p class="role-hint">Speak your work history. This becomes your resume and improves job matches.</p>
+        <label>Past work</label>
+        <div class="with-voice">
+          <textarea id="cv-work" placeholder="Where you worked, what you did, and for how long." oninput="onProfileChange()"></textarea>
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('cv-work')">Speak</button>
+        </div>
+        <label>Skills</label>
+        <div class="with-voice">
+          <textarea id="cv-skills" placeholder="What you can do, including languages." oninput="onProfileChange()"></textarea>
+          <button type="button" class="voice-btn" data-i18n="speak" onclick="startVoice('cv-skills')">Speak</button>
+        </div>
+        <button class="big-btn btn-sm" onclick="saveCv()">Save CV</button>
+        <div id="cv-saved" class="hidden success-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active" id="nav-home" onclick="showHome(); return false;">Home</a>
+    <a href="#" class="nav-item" id="nav-jobs" onclick="showWorker(); return false;">Jobs</a>
+    <a href="#" class="nav-item" id="nav-skills" onclick="showSkills(); return false;">Skills</a>
+    <a href="#" class="nav-item" id="nav-account" onclick="showAccount(); return false;">Account</a>
+  </nav>
+
+  <footer>Job Mai Thailand<br>Fair hiring. No agent fees.</footer>
+
+  <script>
+    const texts = {
+      en: { tagline: "Verified jobs. Direct hiring. Skills you can prove.", wantJob: "I am looking for work", wantHire: "I want to hire", jobsNear: "Jobs for you", speak: "Speak", listening: "Listening", voiceHint: "Tap Speak, then talk. Your words become text.", voiceApply: "Tell the employer about yourself", voiceGoal: "Say the work you want" },
+      th: { tagline: "งานที่ยืนยันแล้ว จ้างตรง ทักษะที่พิสูจน์ได้", wantJob: "ฉันกำลังหางาน", wantHire: "ฉันต้องการจ้างงาน", jobsNear: "งานที่เหมาะกับคุณ", speak: "พูด", listening: "กำลังฟัง", voiceHint: "กด พูด แล้วพูดได้เลย คำพูดจะกลายเป็นข้อความ", voiceApply: "บอกนายจ้างเกี่ยวกับตัวคุณ", voiceGoal: "พูดงานที่คุณต้องการ" },
+      vi: { tagline: "Việc đã xác minh. Tuyển trực tiếp. Kỹ năng có bằng chứng.", wantJob: "Tôi đang tìm việc", wantHire: "Tôi muốn tuyển dụng", jobsNear: "Việc phù hợp với bạn", speak: "Nói", listening: "Đang nghe", voiceHint: "Nhấn Nói rồi nói. Lời nói sẽ thành chữ.", voiceApply: "Giới thiệu bản thân với nhà tuyển dụng", voiceGoal: "Nói công việc bạn muốn" },
+      km: { tagline: "ការងារបានផ្ទៀងផ្ទាត់ ជួលផ្ទាល់ ជំនាញអាចបញ្ជាក់បាន", wantJob: "ខ្ញុំកំពុងរកការងារ", wantHire: "ខ្ញុំចង់ជួល", jobsNear: "ការងារសម្រាប់អ្នក", speak: "និយាយ", listening: "កំពុងស្តាប់", voiceHint: "ចុច និយាយ រួចនិយាយ។ ពាក្យនឹងក្លាយជាអក្សរ។", voiceApply: "ប្រាប់និយោជកអំពីខ្លួនអ្នក", voiceGoal: "និយាយការងារដែលអ្នកចង់បាន" },
+      lo: { tagline: "ວຽກທີ່ຢືນຢັນແລ້ວ ຈ້າງກົງ ທັກສະພິສູດໄດ້", wantJob: "ຂ້ອຍກຳລັງຫາວຽກ", wantHire: "ຂ້ອຍຕ້ອງການຈ້າງ", jobsNear: "ວຽກສຳລັບທ່ານ", speak: "ປາກເວົ້າ", listening: "ກຳລັງຟັງ", voiceHint: "ກົດ ປາກເວົ້າ ແລ້ວເວົ້າ. ຄຳເວົ້າຈະກາຍເປັນຂໍ້ຄວາມ.", voiceApply: "ບອກນາຍຈ້າງກ່ຽວກັບຕົວທ່ານ", voiceGoal: "ເວົ້າວຽກທີ່ທ່ານຕ້ອງການ" },
+      zh: { tagline: "已核实岗位。直接招聘。可证明的技能。", wantJob: "我在找工作", wantHire: "我要招聘", jobsNear: "适合你的工作", speak: "说话", listening: "正在听", voiceHint: "点“说话”，然后开口。语音会变成文字。", voiceApply: "向雇主介绍你自己", voiceGoal: "说出你想做的工作" },
+      my: { tagline: "အတည်ပြုပြီး အလုပ်များ။ တိုက်ရိုက်ခန့်အပ်မှု။ သက်သေပြနိုင်သော ကျွမ်းကျင်မှု။", wantJob: "အလုပ်ရှာနေပါသည်", wantHire: "ဝန်ထမ်းခန့်ချင်ပါသည်", jobsNear: "သင့်အတွက် အလုပ်များ", speak: "ပြောပါ", listening: "နားထောင်နေသည်", voiceHint: "ပြောပါ ကိုနှိပ်ပြီး ပြောပါ။ စကားသည် စာသားဖြစ်လာမည်။", voiceApply: "အလုပ်ရှင်ကို သင့်အကြောင်း ပြောပြပါ", voiceGoal: "လိုချင်သော အလုပ်ကို ပြောပါ" }
+    };
+
+    const speechLang = { en: "en-US", th: "th-TH", vi: "vi-VN", km: "km-KH", lo: "lo-LA", zh: "zh-CN", my: "my-MM" };
+    let currentLang = "en";
+    let selectedTier = "starter";
+    let verifyLevel = 0;
+    let earnedBadges = [];
+    let employerTrainingsPosted = 0;
+    let activeRecognition = null;
+    let cvSaved = false;
+    let targetJobId = null;
+
+    const INTERESTS = [
+      { tag: "packing", keys: ["pack", "factory", "carton", "line", "samut", "โรงงาน", "บรรจุ", "สายการผลิต", "สมุทร", "စက်ရုံ", "ထုပ်ပိုး", "nhà máy", "đóng gói", "工厂", "包装"] },
+      { tag: "kitchen", keys: ["kitchen", "cook", "restaurant", "food", "helper", "bangkok", "sukhumvit", "ครัว", "อาหาร", "ร้าน", "มื้อ", "မီးဖိုချောင်", "စားသောက်", "bếp", "nhà hàng", "厨房", "餐厅"] },
+      { tag: "farm", keys: ["farm", "fruit", "field", "garden", "ไร่", "สวน", "เกษตร", "လယ်ယာ", "ခြံ", "သစ်သီး", "nông", "农场", "果园"] }
+    ];
+
+    const jobs = [
+      {
+        id: "pack-job",
+        title: "Factory packing — Samut Sakhon",
+        salary: "฿12,000 – 15,000 / month",
+        location: "Samut Sakhon",
+        included: "Dormitory and transport",
+        experience: "Not required",
+        tags: ["packing"],
+        labels: ["Packing", "Paid training"],
+        required: ["CV writing", "On time", "Packing safety"],
+        preferred: ["Teamwork", "Interview ready"]
+      },
+      {
+        id: "kitchen-job",
+        title: "Kitchen helper — Bangkok",
+        salary: "฿11,000 – 13,500 / month",
+        location: "Sukhumvit, Bangkok",
+        included: "Meals on shift",
+        experience: "Not required",
+        tags: ["kitchen"],
+        labels: ["Kitchen", "On-the-job training"],
+        required: ["CV writing", "Kitchen hygiene", "Teamwork"],
+        preferred: ["On time", "Interview ready"]
+      },
+      {
+        id: "farm-job",
+        title: "Fruit farm helper — Chanthaburi",
+        salary: "฿10,500 – 13,000 / month",
+        location: "Chanthaburi",
+        included: "Seasonal housing",
+        experience: "Not required",
+        tags: ["farm"],
+        labels: ["Farm", "Seasonal"],
+        required: ["CV writing", "On time", "Teamwork"],
+        preferred: ["Clear communication", "Interview ready"]
+      }
+    ];
+
+    const trainings = [
+      {
+        id: "cv",
+        company: "Job Mai Academy",
+        title: "Write a simple CV and resume",
+        badge: "CV writing",
+        video: "https://youtu.be/R3abknwWX7k?si=Y6xdYu-C78U0zaFc",
+        detail: "A CV is a short paper about your work. You only need four parts:\n\n1. Your full name and phone number.\n2. The jobs you have done, even unpaid work at home or on a farm.\n3. Skills: languages, machines, cooking, packing, driving.\n4. Years or months for each job.\n\nIf you cannot write well, use Speak on the Account page. Say the facts slowly. Check the text with a friend if you can.\n\nDo not pay anyone to write a fake CV. Employers on Job Mai prefer a true, short CV.",
+        question: "What must a simple CV include?",
+        options: ["Only a photo", "Name, phone, past work, and skills", "Your bank password"],
+        answer: 1
+      },
+      {
+        id: "interview",
+        company: "Job Mai Academy",
+        title: "Job interview basics",
+        badge: "Interview ready",
+        video: "https://www.youtube.com/embed/aqz-KE-bpKQ",
+        detail: "An interview is a short talk. Arrive 10 minutes early. Wash your hands and wear clean clothes.\n\nListen to the question, then answer. Say your name, the work you have done, and that you can start on time.\n\nIf you do not understand, say: “Please say that again, slowly.” That is professional.\n\nNever pay a fee to get the job. Job Mai employers do not charge workers.",
+        question: "What should you do if you do not understand a question?",
+        options: ["Guess and leave", "Ask them to repeat it slowly", "Stay silent"],
+        answer: 1
+      },
+      {
+        id: "comms",
+        company: "Job Mai Academy",
+        title: "Workplace communication",
+        badge: "Clear communication",
+        video: "https://youtu.be/QGHBq5OEsBM?si=N8mKodsB4aaIwlAP",
+        detail: "Good communication keeps you safe and employed.\n\nTell your supervisor if you will be late, if a machine is broken, or if you do not understand a task. Use simple, true words.\n\nDo not shout at co-workers. If there is a problem, ask for a translator or write a short note.\n\nYou can practise on Job Mai with Speak: say the message, then read the text before you send it.",
+        question: "If you will be late, what should you do?",
+        options: ["Say nothing and hope no one notices", "Tell your supervisor as soon as you can", "Ask a friend to lie for you"],
+        answer: 1
+      },
+      {
+        id: "time",
+        company: "Job Mai Academy",
+        title: "Punctuality and reliability",
+        badge: "On time",
+        video: "https://youtu.be/uwu9cqa1HSw?si=D9l2cqVDTOkclk7A",
+        detail: "Being on time is a skill employers pay for.\n\nPlan your travel the night before. Aim to arrive 10 minutes early. If a bus is late, call or message as soon as you know.\n\nReliability also means finishing the task you started and coming back after a break.\n\nThree late days in a month often lead to a warning. Talk to your supervisor early if you have a family emergency.",
+        question: "What is a reliable worker expected to do?",
+        options: ["Arrive when they feel like it", "Arrive on time and finish agreed work", "Leave without telling anyone"],
+        answer: 1
+      },
+      {
+        id: "team",
+        company: "Job Mai Academy",
+        title: "Teamwork on the job",
+        badge: "Teamwork",
+        video: "https://youtu.be/92ht92Do-tk?si=RWLB3IIxrMH2M5-0",
+        detail: "Most factory, kitchen, and farm work is team work.\n\nHelp the person next to you when your station is clear. Share tools. Do not hide mistakes — tell the team so the product stays safe.\n\nRespect people of every nationality and language. Ask, do not order, unless you are the supervisor.\n\nIf someone is unsafe or abusive, report it to the company, not by fighting.",
+        question: "If you see a mistake that could hurt product quality, what should you do?",
+        options: ["Hide it to protect a friend", "Tell the team or supervisor", "Ignore it"],
+        answer: 1
+      },
+      {
+        id: "pack",
+        company: "Samut Sakhon Foods Co.",
+        title: "Safe packing on the production line",
+        badge: "Packing safety",
+        video: "https://www.youtube.com/watch?v=U1YyOytR0_4",
+        detail: "This role is standing work on a packing line. You check product quality, place items in cartons, seal boxes, and keep your station clean.\n\nRequired on the floor: closed safety shoes, hairnet, and washed hands before each shift. Do not wear jewelry. Report damaged goods to the line leader — do not pack them.\n\nA normal shift is 8 hours plus a paid 45-minute meal break. After this training you should be able to pack to the house standard without extra supervision.",
+        question: "What must you do if a product is damaged?",
+        options: ["Pack it anyway to keep speed", "Report it to the line leader", "Take it home"],
+        answer: 1
+      },
+      {
+        id: "kitchen",
+        company: "Sukhumvit Kitchen Ltd.",
+        title: "Kitchen helper: hygiene and stations",
+        badge: "Kitchen hygiene",
+        video: "https://www.youtube.com/results?search_query=Kitchen+helper%3A+hygiene+and+stations",
+        detail: "Kitchen helpers prep vegetables, wash tools, and keep the pass clear during service.\n\nWash hands after touching raw food or waste. Use a separate board for raw meat. Tell the chef immediately if you have a cut — cover it before returning to the line.\n\nMeals are provided on shift. Punctuality at opening is required because prep cannot start late.",
+        question: "If you cut your hand at work, what should you do first?",
+        options: ["Keep working so service is not delayed", "Tell the chef and cover the cut", "Leave without saying anything"],
+        answer: 1
+      }
+    ];
+
+    function setLang(lang, el) {
+      currentLang = lang;
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+      el.classList.add("active");
+      const t = texts[lang];
+      document.getElementById("tagline").innerText = t.tagline;
+      document.querySelectorAll("[data-i18n]").forEach(node => {
+        const key = node.getAttribute("data-i18n");
+        if (t[key]) node.innerText = t[key];
+      });
+    }
+
+    function setNav(id) {
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function hideAll() {
+      ["home-view", "worker-view", "skills-view", "employer-view", "account-view"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+    }
+
+    function showHome() { hideAll(); document.getElementById("home-view").classList.remove("hidden"); setNav("nav-home"); }
+    function showWorker() {
+      hideAll();
+      document.getElementById("worker-view").classList.remove("hidden");
+      setNav("nav-jobs");
+      renderRecommendations();
+    }
+    function showEmployer() { hideAll(); document.getElementById("employer-view").classList.remove("hidden"); setNav("nav-home"); }
+    function showSkills() {
+      hideAll();
+      document.getElementById("skills-view").classList.remove("hidden");
+      setNav("nav-skills");
+      document.getElementById("training-detail").classList.add("hidden");
+      renderRecommendations();
+    }
+    function showAccount() {
+      hideAll();
+      document.getElementById("account-view").classList.remove("hidden");
+      setNav("nav-account");
+      renderRecommendations();
+    }
+
+    function selectTier(el) {
+      document.querySelectorAll(".tier").forEach(t => t.classList.remove("selected"));
+      el.classList.add("selected");
+      selectedTier = el.getAttribute("data-tier");
+      const notes = {
+        starter: "Selected: Starter (free). You can post one job.",
+        business: "Selected: Business (฿500 / month). 10 listings and 3 trainings.",
+        partner: "Selected: Partner (฿1,500 / month). Unlimited jobs, trainings, and a verified employer mark."
+      };
+      document.getElementById("tier-note").innerText = notes[selectedTier];
+    }
+
+    function confirmPlan() {
+      alert(document.getElementById("tier-note").innerText + " Plan saved for this session.");
+    }
+
+    function val(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    }
+
+    function profileText() {
+      return [val("goal-text"), val("apply-note"), val("cv-work"), val("cv-skills")].join(" ").toLowerCase();
+    }
+
+    function detectTags(text) {
+      const found = [];
+      INTERESTS.forEach(item => {
+        if (item.keys.some(k => text.includes(k.toLowerCase()))) found.push(item.tag);
+      });
+      return found;
+    }
+
+    function trainingByBadge(badge) {
+      return trainings.find(t => t.badge === badge);
+    }
+
+    function jobScore(job) {
+      const text = profileText();
+      const tags = detectTags(text);
+      let score = 10;
+      if (tags.some(t => job.tags.includes(t))) score += 45;
+      job.required.forEach(b => { if (earnedBadges.includes(b)) score += 12; });
+      job.preferred.forEach(b => { if (earnedBadges.includes(b)) score += 6; });
+      if (cvSaved) score += 8;
+      if (verifyLevel >= 1) score += 5;
+      if (targetJobId === job.id) score += 20;
+      return Math.min(100, score);
+    }
+
+    function rankedJobs() {
+      return jobs.slice().sort((a, b) => jobScore(b) - jobScore(a));
+    }
+
+    function missingBadges(job) {
+      return job.required.concat(job.preferred).filter(b => !earnedBadges.includes(b));
+    }
+
+    function learningPath(job) {
+      const order = job.required.concat(job.preferred.filter(b => !job.required.includes(b)));
+      return order.map(badge => {
+        const t = trainingByBadge(badge);
+        return { badge, training: t, done: earnedBadges.includes(badge) };
+      });
+    }
+
+    function nextTraining(job) {
+      return learningPath(job).find(s => !s.done && s.training);
+    }
+
+    function onProfileChange() {
+      const tags = detectTags(profileText());
+      if (tags.length) {
+        const match = jobs.find(j => j.tags.some(t => tags.includes(t)));
+        if (match) targetJobId = match.id;
+      }
+      renderRecommendations();
+    }
+
+    function chooseJob(id) {
+      targetJobId = id;
+      renderRecommendations();
+    }
+
+    function renderPath(el, job) {
+      if (!el) return;
+      if (!job) {
+        el.innerHTML = `<div class="card"><p class="meta">Say the work you want, or open a job. We will tell you which badges to earn.</p></div>`;
+        return;
+      }
+      const path = learningPath(job);
+      const done = path.filter(s => s.done).length;
+      const pct = Math.round((done / path.length) * 100);
+      const next = nextTraining(job);
+      const ready = path.filter(s => job.required.includes(s.badge)).every(s => s.done) && verifyLevel >= 1;
+      el.innerHTML = `<div class="card rec-card">
+        <p class="match">${ready ? "Ready to apply" : "Learn these skills to get hired"}</p>
+        <h2>${job.title}</h2>
+        <p class="meta">${done} of ${path.length} skills complete</p>
+        <div class="bar"><span style="width:${pct}%"></span></div>
+        ${path.map((s, i) => {
+          const cls = s.done ? "done" : (next && s.badge === next.badge ? "next" : "");
+          const action = s.training ? `onclick="openFromPath('${s.training.id}')"` : "";
+          return `<div class="path-item ${cls}" ${action} style="cursor:${s.training ? "pointer" : "default"}">
+            <div class="path-num">${s.done ? "OK" : i + 1}</div>
+            <div>
+              <strong>${s.badge}</strong>
+              <p class="meta">${s.done ? "Earned on your profile" : (s.training ? "Open this training" : "Training coming soon")}</p>
+            </div>
+          </div>`;
+        }).join("")}
+        ${next ? `<button class="big-btn btn-sm" onclick="openFromPath('${next.training.id}')">Learn next: ${next.badge}</button>` : ""}
+        ${ready ? `<button class="big-btn btn-sm" onclick="startApply('${job.id}')">Apply with your profile</button>` : `<p class="meta">${verifyLevel < 1 ? "Verify your phone on Account after you finish the required badges." : "Finish required badges, then apply."}</p>`}
+      </div>`;
+    }
+
+    function openFromPath(id) {
+      showSkills();
+      openTraining(id);
+    }
+
+    function renderJobCard(job, featured) {
+      const score = jobScore(job);
+      const missing = job.required.filter(b => !earnedBadges.includes(b));
+      const ready = missing.length === 0 && verifyLevel >= 1;
+      return `<div class="card job-card ${featured ? "rec-card" : ""}">
+        <p class="match ${ready ? "ready" : ""}">${ready ? "Match: ready to apply" : "Match " + score + "% — learn " + (missing[0] || "preferred skills")}</p>
+        <h2>${job.title}</h2>
+        <div class="salary">${job.salary}</div>
+        <p class="meta"><strong>Location:</strong> ${job.location}</p>
+        <p class="meta"><strong>Included:</strong> ${job.included}</p>
+        <p class="meta"><strong>Experience:</strong> ${job.experience}</p>
+        <div style="margin:10px 0 4px;">
+          ${job.labels.map(l => `<span class="badge ${l.includes("training") || l.includes("Seasonal") ? "training-badge" : "skill-badge"}">${l}</span>`).join("")}
+          ${job.required.map(b => `<span class="badge ${earnedBadges.includes(b) ? "skill-badge" : ""}">${earnedBadges.includes(b) ? b : "Need: " + b}</span>`).join("")}
+        </div>
+        <button class="big-btn btn-outline btn-sm" onclick="chooseJob('${job.id}')">Set as my target job</button>
+        <button class="big-btn btn-sm" onclick="startApply('${job.id}')">${ready ? "Apply" : "Apply (after skills + phone)"}</button>
+      </div>`;
+    }
+
+    function renderRecommendations() {
+      const ranked = rankedJobs();
+      const top = ranked[0];
+      if (!targetJobId && top) targetJobId = top.id;
+      const focus = jobs.find(j => j.id === targetJobId) || top;
+      renderPath(document.getElementById("learn-path"), focus);
+      renderPath(document.getElementById("skills-path"), focus);
+      const list = document.getElementById("job-list");
+      if (list) {
+        list.innerHTML = ranked.map((j, i) => renderJobCard(j, i === 0 || j.id === targetJobId)).join("");
+      }
+      renderTrainingList(focus);
+      renderBadges();
+      renderProfileMatch(focus);
+    }
+
+    function renderProfileMatch(job) {
+      const el = document.getElementById("profile-match");
+      if (!el) return;
+      const tags = detectTags(profileText());
+      const goal = val("goal-text") || "Not set — speak the work you want on Jobs.";
+      el.innerHTML = `<div class="card">
+        <p class="meta"><strong>Voice goal:</strong> ${goal}</p>
+        <p class="meta"><strong>Interests heard:</strong> ${tags.length ? tags.join(", ") : "None yet"}</p>
+        <p class="meta"><strong>CV on profile:</strong> ${cvSaved ? "Saved" : "Not saved"}</p>
+        <p class="meta"><strong>Verification:</strong> ${["Not started", "Phone verified", "ID submitted", "Fully verified"][verifyLevel]}</p>
+        <p class="meta"><strong>Target job:</strong> ${job ? job.title : "None"}</p>
+        <p class="role-hint">Badges you earn and words you speak both change which jobs come first.</p>
+      </div>`;
+    }
+
+    function postJob() {
+      const title = document.getElementById("job-title").value.trim();
+      if (!title) { alert("Please enter a job title."); return; }
+      const loc = val("job-location") || "Thailand";
+      const salary = val("job-salary") || "To be confirmed";
+      const text = (title + " " + loc).toLowerCase();
+      const tags = detectTags(text);
+      jobs.unshift({
+        id: "posted-" + Date.now(),
+        title,
+        salary: salary.includes("฿") ? salary : "฿" + salary + " / month",
+        location: loc,
+        included: "See listing",
+        experience: "Not required",
+        tags: tags.length ? tags : ["packing"],
+        labels: ["New listing"],
+        required: ["CV writing", "Interview ready"],
+        preferred: ["On time"]
+      });
+      const box = document.getElementById("job-posted");
+      box.classList.remove("hidden");
+      box.innerText = "Job published on the " + selectedTier + " plan: " + title + ". Workers will see it in recommendations.";
+    }
+
+    function postTraining() {
+      if (selectedTier === "starter") {
+        alert("Training videos are included on Business and Partner plans. Choose a paid plan to publish.");
+        return;
+      }
+      if (selectedTier === "business" && employerTrainingsPosted >= 3) {
+        alert("Business includes 3 trainings. Upgrade to Partner for unlimited.");
+        return;
+      }
+      const title = document.getElementById("train-title").value.trim();
+      const badge = document.getElementById("train-badge").value.trim();
+      const detail = document.getElementById("train-detail").value.trim();
+      const q = document.getElementById("train-q").value.trim();
+      const a = document.getElementById("train-a").value.trim();
+      if (!title || !badge || !detail || !q || !a) {
+        alert("Please complete title, badge, explanation, question, and answer.");
+        return;
+      }
+      employerTrainingsPosted += 1;
+      trainings.unshift({
+        id: "custom-" + Date.now(),
+        company: "Your company",
+        title,
+        badge,
+        video: document.getElementById("train-video").value.trim() || "https://www.youtube.com/embed/aqz-KE-bpKQ",
+        detail,
+        question: q,
+        options: [a, "Not sure", "Skip this step"],
+        answer: 0
+      });
+      const box = document.getElementById("train-posted");
+      box.classList.remove("hidden");
+      box.innerText = "Training published. Workers can open it under Skills and earn the “" + badge + "” badge.";
+    }
+
+    function renderTrainingList(focus) {
+      const list = document.getElementById("training-list");
+      if (!list) return;
+      list.classList.remove("hidden");
+      const needed = focus ? missingBadges(focus) : [];
+      const sorted = trainings.slice().sort((a, b) => {
+        const ai = needed.indexOf(a.badge);
+        const bi = needed.indexOf(b.badge);
+        const as = ai === -1 ? 99 : ai;
+        const bs = bi === -1 ? 99 : bi;
+        return as - bs;
+      });
+      list.innerHTML = sorted.map(t => {
+        const earned = earnedBadges.includes(t.badge);
+        const rec = needed.includes(t.badge);
+        return `<div class="card ${rec ? "rec-card" : ""}">
+          ${rec ? `<p class="match">Recommended for ${focus.title}</p>` : ""}
+          <h2>${t.title}</h2>
+          <p class="meta"><strong>From:</strong> ${t.company}</p>
+          <p class="meta"><strong>Badge:</strong> ${t.badge}${earned ? " — on your profile" : ""}</p>
+          <button class="big-btn btn-sm" onclick="openTraining('${t.id}')">${earned ? "Review training" : (rec ? "Learn this next" : "Open training")}</button>
+        </div>`;
+      }).join("");
+    }
+
+    function openTraining(id) {
+      const t = trainings.find(x => x.id === id);
+      document.getElementById("training-list").classList.add("hidden");
+      const el = document.getElementById("training-detail");
+      el.classList.remove("hidden");
+      const video = t.video.includes("youtube.com")
+        ? `<iframe src="${t.video}" allowfullscreen title="Training video"></iframe>`
+        : `<video controls src="${t.video}"></video>`;
+      const earned = earnedBadges.includes(t.badge);
+      el.innerHTML = `
+        <button class="big-btn btn-outline btn-sm" onclick="showSkills()">Back to trainings</button>
+        <div class="card">
+          <h2>${t.title}</h2>
+          <p class="meta"><strong>From:</strong> ${t.company}</p>
+          ${video}
+          <h2>Job explanation</h2>
+          <p style="white-space:pre-wrap; font-size:16px;">${t.detail}</p>
+        </div>
+        <div class="card">
+          <h2>Short check</h2>
+          <p class="role-hint">Answer this after you watch the video. One correct answer earns the badge.</p>
+          <p><strong>${t.question}</strong></p>
+          ${t.options.map((opt, i) => `<button class="quiz-option" onclick="answerQuiz('${t.id}', ${i}, this)">${opt}</button>`).join("")}
+          <div id="quiz-result"></div>
+          ${earned ? `<div class="success-box">You already hold the ${t.badge} badge.</div>` : ""}
+        </div>
+      `;
+    }
+
+    function answerQuiz(id, choice, btn) {
+      const t = trainings.find(x => x.id === id);
+      document.querySelectorAll(".quiz-option").forEach(b => { b.classList.remove("correct", "wrong"); b.disabled = true; });
+      const result = document.getElementById("quiz-result");
+      if (choice === t.answer) {
+        btn.classList.add("correct");
+        if (!earnedBadges.includes(t.badge)) earnedBadges.push(t.badge);
+        result.innerHTML = `<div class="success-box">Correct. Badge added to your profile: ${t.badge}. Recommendations updated.</div>
+          <button class="big-btn btn-sm" onclick="showWorker()">See jobs you can get now</button>`;
+        renderRecommendations();
+      } else {
+        btn.classList.add("wrong");
+        document.querySelectorAll(".quiz-option")[t.answer].classList.add("correct");
+        result.innerHTML = `<div class="notice">Not yet. Review the explanation and try again from the list.</div>`;
+      }
+    }
+
+    function renderBadges() {
+      const el = document.getElementById("my-badges");
+      if (!earnedBadges.length) {
+        el.innerHTML = `<p class="meta">Complete a training in Skills to earn a badge.</p>`;
+        return;
+      }
+      el.innerHTML = earnedBadges.map(b => `<span class="badge skill-badge">${b}</span>`).join(" ");
+    }
+
+    function startApply(jobRef) {
+      const job = jobs.find(j => j.id === jobRef) || jobs.find(j => j.title === jobRef) || jobs.find(j => j.id === targetJobId);
+      if (!job) return;
+      targetJobId = job.id;
+      const missing = job.required.filter(b => !earnedBadges.includes(b));
+      if (missing.length) {
+        showSkills();
+        alert("Learn these skills first so this job is a real match: " + missing.join(", ") + ".");
+        return;
+      }
+      if (verifyLevel < 1) {
+        showAccount();
+        alert("Your skills match. Verify your phone, then apply for " + job.title + ".");
+        return;
+      }
+      const note = val("apply-note");
+      alert("Application sent for " + job.title + (note ? ". Your voice message was included." : ".") + " The employer will see your profile, CV, and badges.");
+    }
+
+    function sendCode() {
+      const phone = document.getElementById("phone").value.trim();
+      if (phone.length < 8) { alert("Enter a valid mobile number."); return; }
+      document.getElementById("code-block").classList.remove("hidden");
+    }
+
+    function checkCode() {
+      const code = document.getElementById("sms-code").value.trim();
+      if (code.length !== 4) { alert("Enter the 4-digit code."); return; }
+      verifyLevel = Math.max(verifyLevel, 1);
+      setSteps(2);
+      document.getElementById("verify-status").innerText = "Status: Phone verified. Add ID before a company can hire you.";
+      document.getElementById("verify-id").classList.remove("hidden");
+      renderRecommendations();
+    }
+
+    function submitId() {
+      const file = document.getElementById("id-file").files[0];
+      if (!file) { alert("Attach a photo of your document."); return; }
+      verifyLevel = Math.max(verifyLevel, 2);
+      setSteps(3);
+      document.getElementById("verify-status").innerText = "Status: Document received. Confirm your name.";
+      document.getElementById("verify-confirm").classList.remove("hidden");
+    }
+
+    function finishVerify() {
+      const name = document.getElementById("full-name").value.trim();
+      const ok = document.getElementById("confirm-own").value === "yes";
+      if (!name || !ok) { alert("Enter your name and confirm the information is yours."); return; }
+      verifyLevel = 3;
+      setSteps(4);
+      document.getElementById("verify-status").className = "success-box";
+      document.getElementById("verify-status").innerText = "Status: Verified. Employers can review your profile and badges.";
+      renderRecommendations();
+    }
+
+    function saveCv() {
+      const work = document.getElementById("cv-work").value.trim();
+      const skills = document.getElementById("cv-skills").value.trim();
+      if (!work && !skills) { alert("Speak or type your past work or skills first."); return; }
+      cvSaved = true;
+      const box = document.getElementById("cv-saved");
+      box.classList.remove("hidden");
+      box.innerText = "CV saved to your profile. Job matches now use this information.";
+      onProfileChange();
+    }
+
+    function startVoice(fieldId) {
+      const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Speech) {
+        alert("Voice to text is not available in this browser. Try Chrome on your phone.");
+        return;
+      }
+      if (activeRecognition) {
+        activeRecognition.stop();
+        activeRecognition = null;
+      }
+      const field = document.getElementById(fieldId);
+      const btn = field.parentElement.querySelector(".voice-btn");
+      const rec = new Speech();
+      rec.lang = speechLang[currentLang] || "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onstart = () => {
+        if (btn) {
+          btn.classList.add("listening");
+          btn.innerText = texts[currentLang].listening;
+        }
+      };
+      rec.onend = () => {
+        if (btn) {
+          btn.classList.remove("listening");
+          btn.innerText = texts[currentLang].speak;
+        }
+        activeRecognition = null;
+      };
+      rec.onerror = () => {
+        if (btn) {
+          btn.classList.remove("listening");
+          btn.innerText = texts[currentLang].speak;
+        }
+      };
+      rec.onresult = (e) => {
+        const said = e.results[0][0].transcript;
+        const tag = field.tagName.toLowerCase();
+        if (tag === "textarea" && field.value) field.value = field.value.replace(/\s*$/, "") + " " + said;
+        else field.value = said;
+        if (["goal-text", "apply-note", "cv-work", "cv-skills"].includes(fieldId)) onProfileChange();
+      };
+      activeRecognition = rec;
+      rec.start();
+    }
+
+    function setSteps(n) {
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById("step-" + i);
+        el.classList.remove("done", "current");
+        if (i < n) el.classList.add("done");
+        else if (i === n) el.classList.add("current");
+      }
+    }
+  </script>
+</body>
+</html>
